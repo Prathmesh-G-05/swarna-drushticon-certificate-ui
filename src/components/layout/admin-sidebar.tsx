@@ -1,3 +1,8 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 import {
   Award,
   FileSpreadsheet,
@@ -36,6 +41,8 @@ const navigationItems = [
 ];
 
 export function AdminSidebar() {
+  const pathname = usePathname();
+
   return (
     <aside className="hidden w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground md:flex">
       <div className="flex h-20 items-center gap-3 border-b border-sidebar-border px-6">
@@ -56,34 +63,40 @@ export function AdminSidebar() {
           Main Menu
         </p>
 
-        {navigationItems.map((item, index) => {
+        {navigationItems.map((item) => {
           const Icon = item.icon;
+          const isActive = pathname === item.href;
 
           return (
-            <a
-              key={item.title}
+            <Link
+              key={item.href}
               href={item.href}
+              aria-current={isActive ? "page" : undefined}
               className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition-colors ${
-                index === 0
+                isActive
                   ? "bg-sidebar-accent text-sidebar-accent-foreground"
                   : "text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
               }`}
             >
               <Icon className="size-5" />
               {item.title}
-            </a>
+            </Link>
           );
         })}
       </nav>
 
       <div className="border-t border-sidebar-border p-4">
-        <a
+        <Link
           href="/admin/settings"
-          className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-sidebar-foreground/75 hover:bg-sidebar-accent"
+          className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${
+            pathname === "/admin/settings"
+              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              : "text-sidebar-foreground/75 hover:bg-sidebar-accent"
+          }`}
         >
           <Settings className="size-5" />
           Settings
-        </a>
+        </Link>
       </div>
     </aside>
   );
