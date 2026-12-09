@@ -15,7 +15,17 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-export function DownloadHistoryTable() {
+import type { DownloadHistoryRecord } from "@/services/download-history.service";
+
+interface DownloadHistoryTableProps {
+  records: DownloadHistoryRecord[];
+  loading: boolean;
+}
+
+export function DownloadHistoryTable({
+  records,
+  loading,
+}: DownloadHistoryTableProps) {
   return (
     <Card>
       <CardHeader>
@@ -39,14 +49,48 @@ export function DownloadHistoryTable() {
             </TableHeader>
 
             <TableBody>
-              <TableRow>
-                <TableCell
-                  colSpan={4}
-                  className="h-24 text-center text-muted-foreground"
-                >
-                  No download records available.
-                </TableCell>
-              </TableRow>
+              {loading ? (
+                <TableRow>
+                  <TableCell colSpan={4} className="h-24 text-center">
+                    Loading download records...
+                  </TableCell>
+                </TableRow>
+              ) : records.length === 0 ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={4}
+                    className="h-24 text-center text-muted-foreground"
+                  >
+                    No download records available.
+                  </TableCell>
+                </TableRow>
+              ) : (
+                records.map((record) => (
+                  <TableRow key={record.id}>
+                    <TableCell className="font-medium">
+                      {record.participant.name}
+                    </TableCell>
+
+                    <TableCell>{record.participant.mobile}</TableCell>
+
+                    <TableCell>
+                      {record.certificateType === "CONFERENCE"
+                        ? "Conference"
+                        : "Workshop"}
+                    </TableCell>
+
+                    <TableCell>
+                      {new Date(record.downloadedAt).toLocaleString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </div>
