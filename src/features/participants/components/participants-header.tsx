@@ -1,8 +1,17 @@
+
+"use client";
+
 import { UserPlus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-export function ParticipantsHeader() {
+interface ParticipantsHeaderProps {
+  onAddParticipant: () => void;
+}
+
+export function ParticipantsHeader({
+  onAddParticipant,
+}: ParticipantsHeaderProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div>
@@ -13,7 +22,7 @@ export function ParticipantsHeader() {
         </p>
       </div>
 
-      <Button disabled>
+      <Button onClick={onAddParticipant}>
         <UserPlus className="mr-2 size-4" />
         Add Participant
       </Button>
