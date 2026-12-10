@@ -43,7 +43,7 @@ export default function LoginPage() {
 
       toast.success("Login successful!");
 
-      router.replace("/admin/dashboard");
+      router.replace("/admin/participants");
     } catch {
       toast.error("Invalid email or password.");
     } finally {

@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -34,6 +35,25 @@ interface ParticipantsTableProps {
   onDelete: (participant: Participant) => void;
 }
 
+const getCertificateType = (participant: Participant): string => {
+  if (
+    participant.conferenceEligible &&
+    participant.workshopEligible
+  ) {
+    return "Both";
+  }
+
+  if (participant.conferenceEligible) {
+    return "Conference";
+  }
+
+  if (participant.workshopEligible) {
+    return "Workshop";
+  }
+
+  return "—";
+};
+
 export function ParticipantsTable({
   participants,
   pagination,
@@ -46,6 +66,7 @@ export function ParticipantsTable({
     <Card>
       <CardHeader>
         <CardTitle>All Participants</CardTitle>
+
         <CardDescription>
           View and manage registered participants. Total: {pagination.total}
         </CardDescription>
@@ -59,6 +80,8 @@ export function ParticipantsTable({
               <TableHead>Mobile</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>Category</TableHead>
+              <TableHead>Certificate Type</TableHead>
+              <TableHead>Presentation Title</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -67,7 +90,7 @@ export function ParticipantsTable({
             {loading ? (
               <TableRow>
                 <TableCell
-                  colSpan={5}
+                  colSpan={7}
                   className="h-32 text-center text-muted-foreground"
                 >
                   Loading participants...
@@ -76,7 +99,7 @@ export function ParticipantsTable({
             ) : participants.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={5}
+                  colSpan={7}
                   className="h-32 text-center text-muted-foreground"
                 >
                   No participants available.
@@ -94,6 +117,14 @@ export function ParticipantsTable({
                   <TableCell>{participant.email || "—"}</TableCell>
 
                   <TableCell>{participant.category}</TableCell>
+
+                  <TableCell>
+                    {getCertificateType(participant)}
+                  </TableCell>
+
+                  <TableCell className="max-w-[250px] truncate">
+                    {participant.presentationTitle || "—"}
+                  </TableCell>
 
                   <TableCell>
                     <div className="flex justify-end gap-2">

@@ -30,10 +30,16 @@ export interface ParticipantPagination {
   hasNextPage: boolean;
   hasPreviousPage: boolean;
 }
+export interface ParticipantStatistics {
+  totalMembers: number;
+  conferenceEligible: number;
+  workshopEligible: number;
+}
 
 export interface ParticipantListResponse {
   participants: Participant[];
   pagination: ParticipantPagination;
+  statistics: ParticipantStatistics;
 }
 
 export interface CreateParticipantInput {

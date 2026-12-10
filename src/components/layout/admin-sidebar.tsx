@@ -1,32 +1,25 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 import {
   Award,
   FileSpreadsheet,
   History,
-  LayoutDashboard,
+  LogOut,
   Settings,
   Users,
 } from "lucide-react";
 
+import { logoutAdmin } from "@/services/auth.service";
+
 const navigationItems = [
-  {
-    title: "Dashboard",
-    href: "/admin/dashboard",
-    icon: LayoutDashboard,
-  },
   {
     title: "Participants",
     href: "/admin/participants",
     icon: Users,
-  },
-  {
-    title: "Certificates",
-    href: "/admin/certificates",
-    icon: Award,
   },
   {
     title: "Import Excel",
@@ -42,6 +35,23 @@ const navigationItems = [
 
 export function AdminSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    if (isLoggingOut) return;
+
+    setIsLoggingOut(true);
+
+    try {
+      await logoutAdmin();
+    } catch {
+      // Token is cleared in logoutAdmin even if the API request fails.
+    } finally {
+      router.replace("/login");
+      router.refresh();
+    }
+  };
 
   return (
     <aside className="hidden w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground md:flex">
@@ -85,18 +95,17 @@ export function AdminSidebar() {
         })}
       </nav>
 
-      <div className="border-t border-sidebar-border p-4">
-        <Link
-          href="/admin/settings"
-          className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${
-            pathname === "/admin/settings"
-              ? "bg-sidebar-accent text-sidebar-accent-foreground"
-              : "text-sidebar-foreground/75 hover:bg-sidebar-accent"
-          }`}
+      <div className="space-y-2 border-t border-sidebar-border p-4">
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          disabled={isLoggingOut}
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-sidebar-foreground/75 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <Settings className="size-5" />
-          Settings
-        </Link>
+          <LogOut className="size-5" />
+          {isLoggingOut ? "Logging out..." : "Logout"}
+        </button>
       </div>
     </aside>
   );
