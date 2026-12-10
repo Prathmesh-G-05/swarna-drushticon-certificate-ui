@@ -1,5 +1,6 @@
-import { redirect } from "next/navigation";
+
+import { PublicCertificatePortal } from "@/features/public-certificates/components/public-certificate-portal";
 
 export default function Home() {
-  redirect("/admin/dashboard");
+  return <PublicCertificatePortal />;
 }
