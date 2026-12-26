@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  ShieldCheck,
+  ArrowRight,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { loginAdmin } from "@/services/auth.service";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -52,27 +52,101 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
-      <Card className="w-full max-w-md border-border/70 shadow-lg">
-        <CardHeader className="space-y-3 text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
-            <LockKeyhole className="size-7" />
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10">
+      <div className="pointer-events-none absolute -left-40 -top-40 size-[500px] rounded-full bg-primary/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 size-[500px] rounded-full bg-blue-500/10 blur-[120px]" />
+
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+          backgroundSize: "45px 45px",
+        }}
+      />
+
+      <div className="relative z-10 grid w-full max-w-5xl overflow-hidden rounded-3xl border border-border bg-card shadow-2xl backdrop-blur-xl lg:grid-cols-2">
+        <section className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-12 lg:flex">
+          <div className="absolute -right-20 -top-20 size-72 rounded-full border border-primary/10" />
+          <div className="absolute -right-10 -top-10 size-52 rounded-full border border-primary/10" />
+
+          <div>
+            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+              Certificate Management
+            </p>
+
+            <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-sidebar-foreground">
+              Swarna
+              <br />
+              <span className="text-primary">Drushticon</span>
+            </h1>
+
+            <p className="mt-5 max-w-sm text-sm leading-7 text-sidebar-foreground/60">
+              A centralized platform to manage participants, certificates, event
+              records and administrative operations seamlessly.
+            </p>
           </div>
 
-          <CardTitle className="text-2xl font-bold">
-            Swarna Drushticon
-          </CardTitle>
+          <div className="space-y-5">
+            <div className="h-px bg-gradient-to-r from-primary/40 to-transparent" />
 
-          <CardDescription>Certificate Management Admin Portal</CardDescription>
-        </CardHeader>
+            <div className="flex items-center gap-3">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-400">
+                <ShieldCheck className="size-5" />
+              </div>
 
-        <CardContent>
-          <form onSubmit={handleLogin} className="space-y-5">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email Address</Label>
+              <div>
+                <p className="text-sm font-medium text-sidebar-foreground">
+                  Secure Admin Access
+                </p>
+                <p className="mt-1 text-xs text-sidebar-foreground/50">
+                  Authorized administrators only
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <section className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-14">
+          <div className="mb-10 flex items-center gap-3 lg:hidden">
+            <div>
+              <h1 className="text-xl font-bold text-foreground">
+                Swarna <span className="text-primary">Drushticon</span>
+              </h1>
+              <p className="text-xs text-muted-foreground">
+                Certificate Management
+              </p>
+            </div>
+          </div>
+
+          <div className="mb-9">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5">
+              <span className="size-1.5 rounded-full bg-primary" />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                Admin Portal
+              </span>
+            </div>
+
+            <h2 className="text-3xl font-bold tracking-tight text-card-foreground">
+              Welcome back
+            </h2>
+
+            <p className="mt-2 text-sm text-muted-foreground">
+              Sign in to access your administration dashboard.
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-6">
+            <div className="space-y-2.5">
+              <Label
+                htmlFor="email"
+                className="text-sm font-medium text-card-foreground"
+              >
+                Email Address
+              </Label>
+
+              <div className="group relative">
+                <Mail className="absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
 
                 <Input
                   id="email"
@@ -80,18 +154,23 @@ export default function LoginPage() {
                   placeholder="Enter your email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="pl-10"
+                  className="h-12 rounded-xl border-input bg-background/60 pl-11 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary/60 focus-visible:ring-primary/20"
                   autoComplete="username"
                   required
                 />
               </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+            <div className="space-y-2.5">
+              <Label
+                htmlFor="password"
+                className="text-sm font-medium text-card-foreground"
+              >
+                Password
+              </Label>
 
-              <div className="relative">
-                <LockKeyhole className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <div className="group relative">
+                <LockKeyhole className="absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
 
                 <Input
                   id="password"
@@ -99,7 +178,7 @@ export default function LoginPage() {
                   placeholder="Enter your password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="pr-11 pl-10"
+                  className="h-12 rounded-xl border-input bg-background/60 pr-12 pl-11 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary/60 focus-visible:ring-primary/20"
                   autoComplete="current-password"
                   required
                 />
@@ -108,27 +187,41 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword((previous) => !previous)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-primary"
                 >
                   {showPassword ? (
-                    <EyeOff className="size-4" />
+                    <EyeOff className="size-[18px]" />
                   ) : (
-                    <Eye className="size-4" />
+                    <Eye className="size-[18px]" />
                   )}
                 </button>
               </div>
             </div>
 
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Signing in..." : "Sign In"}
+            <Button
+              type="submit"
+              className="group h-12 w-full rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-lg shadow-primary/10 transition-all hover:bg-primary/90 hover:shadow-primary/20"
+              disabled={loading}
+            >
+              {loading ? (
+                "Signing in..."
+              ) : (
+                <>
+                  Sign In
+                  <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
+                </>
+              )}
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-xs text-muted-foreground">
-            Authorized administrators only.
-          </p>
-        </CardContent>
-      </Card>
+          <div className="mt-9 flex items-center justify-center gap-2 border-t border-border pt-6">
+            <ShieldCheck className="size-4 text-emerald-400" />
+            <p className="text-xs text-muted-foreground">
+              Authorized administrators only.
+            </p>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

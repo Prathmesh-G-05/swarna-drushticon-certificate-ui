@@ -74,8 +74,6 @@ export function ImportContent() {
       setLoading(false);
     }
   };
-
-  // Confirm Import API
   const handleConfirmImport = async () => {
     if (!preview || confirming) return;
 

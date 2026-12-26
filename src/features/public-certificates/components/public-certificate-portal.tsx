@@ -11,7 +11,7 @@ import {
   downloadPublicCertificate,
   type CertificateLookupResponse,
 } from "@/services/public-certificate.service";
-
+import Image from "next/image";
 export function PublicCertificatePortal() {
   const [mobile, setMobile] = useState("");
   const [participant, setParticipant] =
@@ -74,27 +74,67 @@ export function PublicCertificatePortal() {
     participant?.eligibleCertificates.workshop;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-10">
-      <div className="w-full max-w-xl space-y-6">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10">
+    
+      <div className="pointer-events-none absolute -left-32 -top-32 size-96 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-32 size-96 rounded-full bg-primary/10 blur-3xl" />
+
+      <div className="relative z-10 w-full max-w-2xl space-y-8">
+      
         <div className="text-center">
-          <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-            <Award className="size-8" />
+  
+          <div className="mx-auto mb-6 flex size-40 items-center justify-center rounded-3xl border border-primary/20 bg-card p-3 shadow-lg shadow-primary/10">
+            <Image
+              src="/images/event-logo.webp"
+              alt="Swarna Drushticon Event Logo"
+              width={300}
+              height={200}
+              className="h-full w-full object-contain"
+            />
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight">
+          <div className="mb-3 flex items-center justify-center gap-2">
+            <span className="h-px w-10 bg-primary/50" />
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+              Swarna Drushticon
+            </span>
+            <span className="h-px w-10 bg-primary/50" />
+          </div>
+
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Certificate Portal
           </h1>
 
-          <p className="mt-2 text-sm text-muted-foreground">
-            Enter your registered mobile number to find and download your
-            certificates.
+          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground">
+            Welcome! Enter your registered mobile number to find and download
+            your event certificates.
           </p>
         </div>
 
-        <div className="rounded-xl border bg-card p-6 shadow-sm">
-          <div className="space-y-4">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/5">
+          <div className="border-b border-border bg-primary/5 px-6 py-5">
+            <div className="flex items-center gap-3">
+              <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Award className="size-6" />
+              </div>
+
+              <div>
+                <h2 className="font-semibold text-foreground">
+                  Find Your Certificates
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  Enter your registered mobile number
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-5 p-6 sm:p-8">
             <div className="space-y-2">
-              <label htmlFor="mobile" className="text-sm font-medium">
+              <label
+                htmlFor="mobile"
+                className="text-sm font-semibold text-foreground"
+              >
                 Registered Mobile Number
               </label>
 
@@ -114,11 +154,17 @@ export function PublicCertificatePortal() {
                     void handleLookup();
                   }
                 }}
+                className="h-12 rounded-xl border-border bg-background text-base tracking-wide"
               />
+
+              <p className="text-xs text-muted-foreground">
+                Please enter the same mobile number used during event
+                registration.
+              </p>
             </div>
 
             <Button
-              className="w-full"
+              className="h-12 w-full rounded-xl text-sm font-semibold shadow-md shadow-primary/20 transition-all hover:-translate-y-0.5"
               onClick={handleLookup}
               disabled={loading || mobile.length !== 10}
             >
@@ -133,33 +179,61 @@ export function PublicCertificatePortal() {
         </div>
 
         {participant && (
-          <div className="rounded-xl border bg-card p-6 shadow-sm">
-            <h2 className="text-lg font-semibold">
-              Hello, {participant.participantName}
-            </h2>
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/5">
+            <div className="border-b border-border bg-primary/5 p-6">
+              <div className="flex items-center gap-4">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <Award className="size-6" />
+                </div>
 
-            <p className="mt-1 text-sm text-muted-foreground">
-              Your available certificates
-            </p>
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    Welcome
+                  </p>
+                  <h2 className="text-xl font-bold text-foreground">
+                    {participant.participantName}
+                  </h2>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Your available certificates
+                  </p>
+                </div>
+              </div>
+            </div>
 
-            {!hasCertificates && (
-              <p className="mt-4 text-sm text-muted-foreground">
-                No certificates are currently available.
-              </p>
-            )}
+            <div className="space-y-4 p-6">
+              {!hasCertificates && (
+                <div className="rounded-xl border border-dashed border-border bg-muted/30 px-4 py-8 text-center">
+                  <Award className="mx-auto mb-3 size-8 text-muted-foreground" />
+                  <p className="text-sm font-medium text-foreground">
+                    No certificates available
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    There are currently no certificates available for your
+                    registration.
+                  </p>
+                </div>
+              )}
 
-            <div className="mt-5 space-y-3">
               {participant.eligibleCertificates.conference && (
-                <div className="flex items-center justify-between gap-3 rounded-lg border p-4">
-                  <div>
-                    <p className="font-medium">Conference Certificate</p>
-                    <p className="text-xs text-muted-foreground">
-                      Available for download
-                    </p>
+                <div className="flex flex-col gap-4 rounded-xl border border-border bg-background p-5 transition-all hover:border-primary/50 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Award className="size-6" />
+                    </div>
+
+                    <div>
+                      <p className="font-semibold text-foreground">
+                        Conference Certificate
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Available for download
+                      </p>
+                    </div>
                   </div>
 
                   <Button
                     size="sm"
+                    className="h-10 rounded-lg"
                     onClick={() => handleDownload("CONFERENCE")}
                     disabled={downloading !== null}
                   >
@@ -174,16 +248,25 @@ export function PublicCertificatePortal() {
               )}
 
               {participant.eligibleCertificates.workshop && (
-                <div className="flex items-center justify-between gap-3 rounded-lg border p-4">
-                  <div>
-                    <p className="font-medium">Workshop Certificate</p>
-                    <p className="text-xs text-muted-foreground">
-                      Available for download
-                    </p>
+                <div className="flex flex-col gap-4 rounded-xl border border-border bg-background p-5 transition-all hover:border-primary/50 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Award className="size-6" />
+                    </div>
+
+                    <div>
+                      <p className="font-semibold text-foreground">
+                        Workshop Certificate
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Available for download
+                      </p>
+                    </div>
                   </div>
 
                   <Button
                     size="sm"
+                    className="h-10 rounded-lg"
                     onClick={() => handleDownload("WORKSHOP")}
                     disabled={downloading !== null}
                   >
@@ -200,9 +283,15 @@ export function PublicCertificatePortal() {
           </div>
         )}
 
-        <p className="text-center text-xs text-muted-foreground">
-          Swarna Drushticon · Certificate Management System
-        </p>
+        <div className="space-y-2 pt-2 text-center">
+          <div className="mx-auto h-px w-16 bg-primary/40" />
+          <p className="text-xs font-medium text-muted-foreground">
+            Swarna Drushticon
+          </p>
+          <p className="text-[11px] text-muted-foreground">
+            Certificate Management System
+          </p>
+        </div>
       </div>
     </main>
   );

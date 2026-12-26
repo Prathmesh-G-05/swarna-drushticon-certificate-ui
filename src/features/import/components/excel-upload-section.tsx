@@ -33,7 +33,6 @@ export function ExcelUploadSection({
 
     onFileSelect(file);
 
-    // Same file पुन्हा select करता यावी.
     event.target.value = "";
   };
 
